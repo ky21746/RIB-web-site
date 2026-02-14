@@ -1,65 +1,197 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useRef } from 'react';
+import dynamic from 'next/dynamic';
+import BottomNav from '@/components/navigation/BottomNav';
+import FleetConfigurator from '@/components/configurator/FleetConfigurator';
+import { ConfiguratorProvider } from '@/lib/context/ConfiguratorContext';
+
+// Dynamic import for 3D scene to avoid SSR issues
+const RIBScene = dynamic(() => import('@/components/hero/RIBScene'), {
+  ssr: false,
+  loading: () => (
+    <div className="fixed inset-0 bg-canvas flex items-center justify-center">
+      <div className="text-ink font-light text-xl">Loading Experience...</div>
+    </div>
+  ),
+});
+
+// Dynamic import for AI chat to avoid SSR issues
+const MarineConcierge = dynamic(() => import('@/components/ai/MarineConcierge'), {
+  ssr: false,
+});
 
 export default function Home() {
+  // Use ref instead of state to avoid "Cannot update component while rendering" error
+  const proactiveNudgeCallbackRef = useRef<((message: string) => void) | null>(null);
+
+  const handleProactiveNudge = (message: string) => {
+    if (proactiveNudgeCallbackRef.current) {
+      proactiveNudgeCallbackRef.current(message);
+    }
+  };
+
+  const registerProactiveNudgeCallback = (callback: (message: string) => void) => {
+    proactiveNudgeCallbackRef.current = callback;
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <ConfiguratorProvider onProactiveNudge={handleProactiveNudge}>
+      <main className="relative bg-canvas">
+        {/* WebGPU Hero - Fixed Background */}
+        <RIBScene />
+
+        {/* Scrollable Content Overlay - Proper Padding */}
+        <div className="relative z-10 pt-32 pb-32">
+          {/* Hero Section - Clean & Minimal */}
+          <section className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+            <div className="max-w-3xl mx-auto space-y-12">
+              <h1 className="text-6xl md:text-8xl lg:text-9xl font-light tracking-tight leading-[1.1]" style={{ color: '#ffffff', textShadow: '0 2px 20px rgba(0,0,0,0.4)' }}>
+                Maritime
+                <br />
+                Excellence
+              </h1>
+              <div className="pt-4">
+                <button className="glass px-12 py-5 rounded-full font-light text-lg tracking-wide hover:bg-ocean-deep hover:text-canvas transition-all pointer-events-auto" style={{ color: '#ffffff' }}>
+                  Explore Fleet
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Fleet Section - Massive Whitespace */}
+          <section id="fleet" className="min-h-screen py-32 px-4 relative z-10">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-32">
+                <h2 className="text-5xl md:text-7xl font-light text-ink mb-6 tracking-tight">
+                  Our Fleet
+                </h2>
+                <p className="text-xl text-ink/60 font-light max-w-2xl mx-auto leading-relaxed">
+                  Three models. Infinite possibilities.
+                </p>
+              </div>
+
+              {/* Fleet Grid - Bento Style */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {['Sport 8.5', 'Luxury 10.5', 'Explorer 12.5'].map((model, index) => (
+                  <div
+                    key={model}
+                    className="glass rounded-[32px] p-10 hover:bg-ocean-deep/5 transition-all cursor-pointer group"
+                  >
+                    <div className="aspect-video bg-ocean-deep/10 rounded-[24px] mb-6 flex items-center justify-center">
+                      <span className="text-6xl font-thin text-ocean-deep/30">{index + 1}</span>
+                    </div>
+                    <h3 className="text-2xl font-light text-ink mb-2">{model}</h3>
+                    <p className="text-ink/60 font-light text-sm leading-relaxed">
+                      {index === 0 && 'Agile performance for the thrill-seeker'}
+                      {index === 1 && 'Premium comfort meets raw power'}
+                      {index === 2 && 'Ultimate long-range expedition vessel'}
+                    </p>
+                    <div className="mt-6 text-ocean-deep font-light text-sm group-hover:translate-x-2 transition-transform">
+                      Learn More →
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Configurator Section */}
+          <FleetConfigurator />
+
+          {/* Technology Section - Massive Whitespace */}
+          <section id="technology" className="min-h-screen py-32 px-4 relative z-10">
+            <div className="max-w-7xl mx-auto">
+              <div className="text-center mb-32">
+                <h2 className="text-5xl md:text-7xl font-light text-ink mb-6 tracking-tight">
+                  Engineering
+                </h2>
+                <p className="text-xl text-ink/60 font-light max-w-2xl mx-auto leading-relaxed">
+                  Every detail refined.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {[
+                  {
+                    title: 'Hypalon Construction',
+                    description: 'Military-grade material with 20+ year lifespan',
+                  },
+                  {
+                    title: 'Carbon Fiber Hull',
+                    description: 'Aerospace-grade strength at minimal weight',
+                  },
+                  {
+                    title: 'Smart Navigation',
+                    description: 'Integrated AI-powered route optimization',
+                  },
+                  {
+                    title: 'Hybrid Propulsion',
+                    description: 'Electric assist for silent cruising',
+                  },
+                ].map((tech, index) => (
+                  <div
+                    key={tech.title}
+                    className="glass rounded-[32px] p-12"
+                    style={{ animationDelay: `${index * 100}ms` }}
+                  >
+                    <div className="text-ocean-light text-4xl font-thin mb-4">
+                      {String(index + 1).padStart(2, '0')}
+                    </div>
+                    <h3 className="text-2xl font-light text-ink mb-3">{tech.title}</h3>
+                    <p className="text-ink/60 font-light leading-relaxed">
+                      {tech.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Section */}
+          <section id="contact" className="min-h-screen py-24 px-4 flex items-center justify-center">
+            <div className="max-w-2xl mx-auto text-center">
+              <h2 className="text-4xl md:text-6xl font-thin text-ink mb-6 tracking-tight">
+                Begin Your Journey
+              </h2>
+              <p className="text-lg text-ink/70 font-light mb-12 leading-relaxed">
+                Connect with our team to craft your perfect RIB.
+              </p>
+              <div className="glass rounded-[32px] p-10 space-y-4">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  className="w-full px-6 py-4 bg-canvas/50 rounded-[24px] text-ink font-light focus:outline-none focus:ring-2 focus:ring-ocean-light"
+                />
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  className="w-full px-6 py-4 bg-canvas/50 rounded-[24px] text-ink font-light focus:outline-none focus:ring-2 focus:ring-ocean-light"
+                />
+                <textarea
+                  placeholder="Tell us about your vision..."
+                  rows={4}
+                  className="w-full px-6 py-4 bg-canvas/50 rounded-[24px] text-ink font-light focus:outline-none focus:ring-2 focus:ring-ocean-light resize-none"
+                />
+                <button className="w-full px-8 py-4 bg-ocean-deep text-canvas rounded-full font-light text-base tracking-wide hover:bg-ocean-accent transition-colors">
+                  Send Message
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="py-12 px-4 text-center text-ink/50 font-light text-sm">
+            <p>© 2026 Luxury RIB. Crafted with precision.</p>
+          </footer>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* Marine Concierge AI */}
+        <MarineConcierge onProactiveNudge={registerProactiveNudgeCallback} />
+
+        {/* Bottom Navigation */}
+        <BottomNav />
       </main>
-    </div>
+    </ConfiguratorProvider>
   );
 }

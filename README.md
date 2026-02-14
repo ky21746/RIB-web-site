@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Luxury RIB Landing Page
+
+A high-performance, luxury RIB (Rigid Inflatable Boat) landing page built with Next.js 15, featuring WebGPU 3D rendering, scrollytelling animations, and mobile-first design.
+
+## Features
+
+- 🚀 **Next.js 15** with React Compiler for 120fps performance
+- 🎨 **3D WebGPU Scene** with Three.js and realistic boat rendering
+- 📱 **Mobile-First Design** with bottom-anchor navigation
+- ✨ **Glassmorphism UI** with Apple-standard aesthetics
+- 🎬 **Scrollytelling** camera animations
+- 📳 **Haptic Feedback** for enhanced mobile UX
+- 🎯 **Bento-Style Configurator** for real-time customization
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with Turbopack
+- **3D**: Three.js, @react-three/fiber, @react-three/drei
+- **Animation**: GSAP, Framer Motion
+- **Styling**: Tailwind CSS with custom design tokens
+- **Language**: TypeScript
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Design System
 
-To learn more about Next.js, take a look at the following resources:
+### Colors
+- **Canvas**: `#FBFBFD` - Primary background
+- **Ink**: `#1D1D1F` - Primary text
+- **Ocean Deep**: `#0A2540` - Primary accent
+- **Ocean Accent**: `#1E3A5F` - Secondary accent
+- **Ocean Light**: `#4A90E2` - Highlights
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Typography
+- **Font**: SF Pro-style system fonts
+- **Weights**: Thin (300), Light (400)
+- **Line Heights**: 1.5-2.0 for generous spacing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Spacing
+- **Border Radius**: 32px (standard), 24px (small), 48px (large)
+- **Scale**: 8px, 16px, 24px, 32px, 48px, 64px
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── globals.css          # Design system & tokens
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Main landing page
+├── components/
+│   ├── hero/
+│   │   └── RIBScene.tsx     # 3D WebGPU scene
+│   ├── navigation/
+│   │   └── BottomNav.tsx    # Mobile navigation
+│   └── configurator/
+│       └── FleetConfigurator.tsx
+└── lib/
+    └── hooks/
+        └── useScroll.ts     # Scroll tracking
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Key Components
+
+### RIBScene
+3D boat visualization with:
+- Realistic materials (Hypalon, Carbon Fiber)
+- HDR environment lighting
+- Animated ocean surface
+- Scrollytelling camera
+
+### BottomNav
+Mobile-optimized navigation with:
+- Glassmorphism effect
+- Haptic feedback
+- Expandable menu
+- Smooth animations
+
+### FleetConfigurator
+Bento-style configurator with:
+- Material selection
+- Engine options
+- Real-time updates
+- Configuration summary
+
+## Browser Support
+
+- Chrome/Edge 113+ (WebGPU)
+- Safari 16.4+ (WebGL fallback)
+- Firefox 113+ (WebGL fallback)
+
+## Performance
+
+- Target: 120fps UI with React Compiler
+- Optimized 3D rendering with LOD
+- Hardware-accelerated animations
+- Lazy loading for 3D assets
+
+## License
+
+MIT
+
+## Credits
+
+Built with ❤️ using cutting-edge web technologies.
