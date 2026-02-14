@@ -67,27 +67,66 @@ export default function Home() {
                   Our Fleet
                 </h2>
                 <p className="text-xl text-ink/60 font-light max-w-2xl mx-auto leading-relaxed">
-                  Three models. Infinite possibilities.
+                  Three exceptional models. Each engineered for uncompromising performance and luxury.
                 </p>
               </div>
 
               {/* Fleet Grid - Bento Style */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {['Sport 8.5', 'Luxury 10.5', 'Explorer 12.5'].map((model, index) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {[
+                  {
+                    name: 'Explorer 45',
+                    tagline: 'Agile performance for coastal adventures',
+                    specs: {
+                      length: '45 ft / 13.7m',
+                      beam: '11.5 ft / 3.5m',
+                      engines: 'Twin 400HP',
+                      speed: '50+ knots',
+                      capacity: '12 passengers'
+                    }
+                  },
+                  {
+                    name: 'Voyager 55',
+                    tagline: 'Premium comfort meets raw power',
+                    specs: {
+                      length: '55 ft / 16.8m',
+                      beam: '13 ft / 4m',
+                      engines: 'Triple 450HP',
+                      speed: '55+ knots',
+                      capacity: '16 passengers'
+                    }
+                  },
+                  {
+                    name: 'Sovereign 65',
+                    tagline: 'Ultimate long-range expedition vessel',
+                    specs: {
+                      length: '65 ft / 19.8m',
+                      beam: '14.5 ft / 4.4m',
+                      engines: 'Quad 600HP',
+                      speed: '60+ knots',
+                      capacity: '20 passengers'
+                    }
+                  }
+                ].map((model, index) => (
                   <div
-                    key={model}
-                    className="glass rounded-[32px] p-10 hover:bg-ocean-deep/5 transition-all cursor-pointer group"
+                    key={model.name}
+                    className="glass rounded-[32px] p-8 md:p-10 hover:bg-ocean-deep/5 transition-all cursor-pointer group h-full flex flex-col"
                   >
                     <div className="aspect-video bg-ocean-deep/10 rounded-[24px] mb-6 flex items-center justify-center">
                       <span className="text-6xl font-thin text-ocean-deep/30">{index + 1}</span>
                     </div>
-                    <h3 className="text-2xl font-light text-ink mb-2">{model}</h3>
-                    <p className="text-ink/60 font-light text-sm leading-relaxed">
-                      {index === 0 && 'Agile performance for the thrill-seeker'}
-                      {index === 1 && 'Premium comfort meets raw power'}
-                      {index === 2 && 'Ultimate long-range expedition vessel'}
+                    <h3 className="text-2xl font-light text-ink mb-3">{model.name}</h3>
+                    <p className="text-ink/60 font-light text-sm leading-relaxed mb-6">
+                      {model.tagline}
                     </p>
-                    <div className="mt-6 text-ocean-deep font-light text-sm group-hover:translate-x-2 transition-transform">
+                    <div className="space-y-3 mb-8 text-xs text-ink/50">
+                      <p>Length: {model.specs.length}</p>
+                      <p>Beam: {model.specs.beam}</p>
+                      <p>Engines: {model.specs.engines}</p>
+                      <p>Max Speed: {model.specs.speed}</p>
+                      <p>Capacity: {model.specs.capacity}</p>
+                    </div>
+                    <div className="mt-auto pt-6 text-ocean-deep font-light text-sm group-hover:translate-x-2 transition-transform">
                       Learn More →
                     </div>
                   </div>
